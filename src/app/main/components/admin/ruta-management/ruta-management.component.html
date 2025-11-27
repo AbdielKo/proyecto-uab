@@ -1,0 +1,71 @@
+<div class="card shadow">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h3 class="mb-0">Gestión de Rutas</h3>
+        <button class="btn btn-light" (click)="openFormModal(content)">
+            <i class="bi bi-plus-circle"></i> Nueva Ruta
+        </button>
+    </div>
+    <div class="card-body">
+        
+        <div *ngIf="rutas.length === 0" class="alert alert-info text-center">
+            No hay rutas registradas. Cree la primera.
+        </div>
+
+        <table *ngIf="rutas.length > 0" class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Origen</th>
+                    <th>Destino</th>
+                    <th>Precio Base (Bs)</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let ruta of rutas">
+                    <td>{{ ruta.id }}</td>
+                    <td>{{ ruta.origen }}</td>
+                    <td>{{ ruta.destino }}</td>
+                    <td>{{ ruta.precio_base | number:'1.2-2' }}</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning me-2" (click)="openFormModal(content, ruta)">
+                            <i class="bi bi-pencil"></i> Editar
+                        </button>
+                        <button class="btn btn-sm btn-danger" (click)="deleteRuta(ruta.id)">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<ng-template #content let-modal>
+    <div class="modal-header bg-success text-white">
+        <h4 class="modal-title">{{ isEditMode ? 'Editar Ruta #' + currentRuta.id : 'Crear Nueva Ruta' }}</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <form (ngSubmit)="saveRuta()">
+        <div class="modal-body">
+            <div class="mb-3">
+                <label for="origen" class="form-label">Origen</label>
+                <input type="text" id="origen" class="form-control" [(ngModel)]="currentRuta.origen" name="origen" required>
+            </div>
+            <div class="mb-3">
+                <label for="destino" class="form-label">Destino</label>
+                <input type="text" id="destino" class="form-control" [(ngModel)]="currentRuta.destino" name="destino" required>
+            </div>
+            <div class="mb-3">
+                <label for="precio_base" class="form-label">Precio Base (Bs)</label>
+                <input type="number" id="precio_base" class="form-control" [(ngModel)]="currentRuta.precio_base" name="precio_base" required min="1">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="modal.close('Close click')">Cancelar</button>
+            <button type="submit" class="btn btn-primary" [disabled]="currentRuta.origen === '' || currentRuta.destino === '' || currentRuta.precio_base <= 0">
+                {{ isEditMode ? 'Guardar Cambios' : 'Crear Ruta' }}
+            </button>
+        </div>
+    </form>
+</ng-template>

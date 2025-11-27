@@ -1,0 +1,48 @@
+<div class="d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow p-4" style="width: 400px; max-width: 90%;">
+        <div class="card-body">
+            <h3 class="card-title text-center mb-4 text-primary">Trans Eterazama</h3>
+            <p class="text-center text-muted">Iniciar Sesión</p>
+
+            <!-- Mensaje de Error (si existe) -->
+            <div *ngIf="errorMessage" class="alert alert-danger text-center">
+                {{ errorMessage }}
+            </div>
+
+            <form (ngSubmit)="onLogin()">
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input 
+                        type="email" 
+                        class="form-control" 
+                        id="email" 
+                        name="email" 
+                        [(ngModel)]="credentials.email" 
+                        required 
+                        placeholder="ejemplo@trans.com"
+                    >
+                </div>
+                <div class="mb-4">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input 
+                        type="password" 
+                        class="form-control" 
+                        id="password" 
+                        name="password" 
+                        [(ngModel)]="credentials.password" 
+                        required
+                        placeholder="••••••••"
+                    >
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100 shadow-sm">
+                    Ingresar
+                </button>
+            </form>
+
+            <div class="mt-3 text-center">
+                <a routerLink="/auth/register" class="text-secondary">¿No tienes cuenta? Regístrate</a>
+            </div>
+        </div>
+    </div>
+</div>
